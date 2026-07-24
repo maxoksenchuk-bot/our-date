@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>❤️ Запрошення на побачення ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Шрифти -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Плаваючі сердечка (генеруються та доповнюються через JS) -->
+    <div class="hearts" id="heartsField">
+        <span>❤</span>
+        <span>❤</span>
+        <span>❤</span>
+        <span>❤</span>
+        <span>❤</span>
+        <span>❤</span>
+        <span>❤</span>
+        <span>❤</span>
+    </div>
+
+    <!-- Канвас для конфеті (екран 7) -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Звук відкривання конверта. Покладіть свій файл у audio/envelope-open.mp3 -->
+    <audio id="envelopeSound" preload="auto">
+        <source src="audio/envelope-open.mp3" type="audio/mpeg">
+    </audio>
+
+    <main class="stage">
+
+        <!-- ============================================================
+             ЕКРАН 1 — Вітальна картка
+        ============================================================= -->
+        <section class="screen active" data-screen="1">
+
+            <div class="card glass">
+
+                <div class="card-shine"></div>
+
+                <div class="cat-wrap">
+                    <img src="images/cat.png" class="cat" id="catImage" alt="Кіт">
+                    <div class="cat-bubble" id="catBubble"></div>
+                </div>
+
+                <div class="photos">
+
+                    <div class="polaroid left">
+                        <img src="images/photo1.jpg" alt="Фото 1">
+                    </div>
+
+                    <div class="polaroid right">
+                        <img src="images/photo2.jpg" alt="Фото 2">
+                    </div>
+
+                </div>
+
+                <p class="eyebrow">Для найособливішої дівчини ❤️</p>
+
+                <h1 class="display-name">Вікторіє <span>💖</span></h1>
+
+                <p class="description">У мене є для тебе маленький сюрприз...</p>
+
+                <button class="btn btn-primary" id="startButton">
+                    <span>Відкрити 💌</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================
+             ЕКРАН 2 — Конверт (повністю на CSS)
+        ============================================================= -->
+        <section class="screen" data-screen="2">
+
+            <div class="envelope-scene">
+
+                <h2 class="screen-title">Для тебе ❤️</h2>
+
+                <div class="envelope" id="envelope">
+
+                    <div class="envelope-shadow"></div>
+
+                    <div class="envelope-body">
+
+                        <div class="envelope-paper" id="envelopePaper">
+                            <div class="envelope-paper-inner">
+                                <p class="envelope-paper-title" id="envelopeGreeting">Для тебе, Вікусь ❤️</p>
+                            </div>
+                        </div>
+
+                        <div class="envelope-flap-back"></div>
+                        <div class="envelope-side envelope-side-left"></div>
+                        <div class="envelope-side envelope-side-right"></div>
+                        <div class="envelope-bottom"></div>
+                        <div class="envelope-flap-front" id="envelopeFlap"></div>
+
+                        <div class="envelope-seal">❤</div>
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary" id="openEnvelope">
+                    <span>Відкрити лист 💌</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================
+             ЕКРАН 3 — Лист із питанням
+        ============================================================= -->
+        <section class="screen" data-screen="3">
+
+            <div class="letter-wrap">
+
+                <div class="letter-paper glass" id="letterPaper">
+
+                    <div class="paper-texture"></div>
+
+                    <h2 id="letterHeading">Для тебе, Вікусь ❤️</h2>
+
+                    <p>Можливо, ти вже здогадалася, що цей маленький сайт з'явився не просто так.</p>
+
+                    <p>Я хотів придумати щось незвичайне, щоб запросити тебе провести зі мною один особливий вечір.</p>
+
+                    <p>Хотілося зробити щось таке, що викличе в тебе посмішку й залишиться в пам'яті.</p>
+
+                    <p>Саме тому я зробив цей маленький сайт спеціально для тебе. ❤️</p>
+
+                    <p>І тепер хочу поставити тобі одне дуже важливе запитання...</p>
+
+                    <p class="question">Чи погодишся ти піти зі мною на побачення?</p>
+
+                    <div class="answer-row" id="answerRow">
+                        <button class="btn btn-primary btn-yes" id="yesButton">Так ❤️</button>
+                        <button class="btn btn-ghost btn-no" id="noButton">Ні 🙈</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================
+             ЕКРАН 4 — Вибір їжі
+        ============================================================= -->
+        <section class="screen" data-screen="4">
+
+            <div class="menu-scene">
+
+                <p class="eyebrow">Крок 1 з 3</p>
+                <h2 class="screen-title">Що будемо їсти? 🍽️</h2>
+
+                <div class="menu-grid" id="foodGrid" data-choice="food">
+
+                    <button class="menu-card" data-value="Піца">
+                        <img src="images/pizza.jpg" alt="Піца">
+                        <span class="menu-card-label">Піца</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Бургер">
+                        <img src="images/burger.jpg" alt="Бургер">
+                        <span class="menu-card-label">Бургер</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Суші">
+                        <img src="images/sushi.jpg" alt="Суші">
+                        <span class="menu-card-label">Суші</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Паста">
+                        <img src="images/pasta.jpg" alt="Паста">
+                        <span class="menu-card-label">Паста</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Салат">
+                        <img src="images/salad.jpg" alt="Салат">
+                        <span class="menu-card-label">Салат</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Рамен">
+                        <img src="images/ramen.jpg" alt="Рамен">
+                        <span class="menu-card-label">Рамен</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================
+             ЕКРАН 5 — Вибір десерту
+        ============================================================= -->
+        <section class="screen" data-screen="5">
+
+            <div class="menu-scene">
+
+                <p class="eyebrow">Крок 2 з 3</p>
+                <h2 class="screen-title">А на десерт? 🍰</h2>
+
+                <div class="menu-grid" id="dessertGrid" data-choice="dessert">
+
+                    <button class="menu-card" data-value="Чізкейк">
+                        <img src="images/cheesecake.jpg" alt="Чізкейк">
+                        <span class="menu-card-label">Чізкейк</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Макаруни">
+                        <img src="images/macarons.jpg" alt="Макаруни">
+                        <span class="menu-card-label">Макаруни</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Торт">
+                        <img src="images/cake.jpg" alt="Торт">
+                        <span class="menu-card-label">Торт</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Морозиво">
+                        <img src="images/icecream.jpg" alt="Морозиво">
+                        <span class="menu-card-label">Морозиво</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Тірамісу">
+                        <img src="images/tiramisu.jpg" alt="Тірамісу">
+                        <span class="menu-card-label">Тірамісу</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Панкейки">
+                        <img src="images/pancakes.jpg" alt="Панкейки">
+                        <span class="menu-card-label">Панкейки</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================
+             ЕКРАН 6 — Вибір напою
+        ============================================================= -->
+        <section class="screen" data-screen="6">
+
+            <div class="menu-scene">
+
+                <p class="eyebrow">Крок 3 з 3</p>
+                <h2 class="screen-title">І що питимемо? 🥤</h2>
+
+                <div class="menu-grid" id="drinkGrid" data-choice="drink">
+
+                    <button class="menu-card" data-value="Латте">
+                        <img src="images/latte.jpg" alt="Латте">
+                        <span class="menu-card-label">Латте</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Капучино">
+                        <img src="images/cappuccino.jpg" alt="Капучино">
+                        <span class="menu-card-label">Капучино</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Мілкшейк">
+                        <img src="images/milkshake.jpg" alt="Мілкшейк">
+                        <span class="menu-card-label">Мілкшейк</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Чай">
+                        <img src="images/tea.jpg" alt="Чай">
+                        <span class="menu-card-label">Чай</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Лимонад">
+                        <img src="images/lemonade.jpg" alt="Лимонад">
+                        <span class="menu-card-label">Лимонад</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                    <button class="menu-card" data-value="Гарячий шоколад">
+                        <img src="images/hotchocolate.jpg" alt="Гарячий шоколад">
+                        <span class="menu-card-label">Гарячий шоколад</span>
+                        <span class="menu-check">✔</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================
+             ЕКРАН "LOADING" — коротке завантаження перед фіналом
+        ============================================================= -->
+        <section class="screen" data-screen="loading">
+
+            <div class="loading-scene">
+
+                <p class="loading-text">❤️ Плануємо ідеальне побачення...</p>
+
+                <div class="loading-bar">
+                    <div class="loading-bar-fill" id="loadingBarFill"></div>
+                </div>
+
+                <p class="loading-percent" id="loadingPercent">0%</p>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================
+             ЕКРАН 7 — Фінал
+        ============================================================= -->
+        <section class="screen" data-screen="7">
+
+            <div class="final-scene">
+
+                <h2 class="final-title" id="finalTitle">Наше побачення майже сплановане ❤️</h2>
+
+                <div class="summary-card glass">
+
+                    <div class="summary-row">
+                        <span class="summary-icon">🍽️</span>
+                        <span class="summary-label">Їжа</span>
+                        <span class="summary-value" id="summaryFood">—</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span class="summary-icon">🍰</span>
+                        <span class="summary-label">Десерт</span>
+                        <span class="summary-value" id="summaryDessert">—</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span class="summary-icon">🥤</span>
+                        <span class="summary-label">Напій</span>
+                        <span class="summary-value" id="summaryDrink">—</span>
+                    </div>
+
+                </div>
+
+                <p class="final-note">Я вже дуже чекаю нашої зустрічі ❤️</p>
+
+                <button class="btn btn-primary" id="finalButton">
+                    <span>До зустрічі ❤️</span>
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
